@@ -1,19 +1,19 @@
-*.iml
-.gradle
-/local.properties
-/.idea
+# Godot 4 editor cache and imported resources
+.godot/
+.import/
+
+# Export config can hold keystore paths and signing passwords — keep it local
+export_presets.cfg
+export.cfg
+
+# Generated translations
+*.translation
+
+# Build output
+build/
+*.apk
+*.aab
+
+# OS cruft
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-
-# Kotlin
-*.class
-*.log
-*.jar
-
-# App builds
-app/build/
-app/release/
+Thumbs.db

@@ -1,49 +1,29 @@
-# Memory Match
+# Strait of Hormuz
 
-A polished memory card matching game for Android, ready for the Google Play Store.
+A 2D top-down arcade game for Android. You defend a naval chokepoint: shoot down
+incoming drones, clear sea mines, and hold territory.
 
-## Gameplay
+- **Engine:** Godot 4.x
+- **Language:** GDScript
+- **Target:** Android phone, portrait, touch input only
 
-Flip pairs of cards to find all matching emoji pairs. The fewer moves and the faster you finish, the better your score!
+## Build order
 
-- **Easy mode** — 4×4 grid (8 pairs)
-- **Hard mode** — 6×6 grid (18 pairs)
+1. **Drone defense** — waves spawn, player aims and shoots, difficulty ramps, game over screen
+2. **Mine clearing** — stationary hazards, proximity damage, sonar sweep to reveal them
+3. **Territory map** — meta layer that consumes results from 1 and 2
 
-## Features
+Each step ships playable end-to-end before the next one starts.
 
-- Two difficulty levels
-- Live move counter and timer
-- Personal best score saved per difficulty
-- Clean dark-themed UI
-- Works on Android 7.0+ (API 24+)
-
-## Project Structure
-
-```
-app/src/main/
-├── java/com/example/memorymatch/
-│   ├── MainActivity.kt       — Home screen with difficulty selection
-│   ├── GameActivity.kt       — Core game logic and UI
-│   ├── CardAdapter.kt        — RecyclerView adapter for the card grid
-│   └── Card.kt               — Card data model
-└── res/
-    ├── layout/               — Screen and item layouts
-    ├── values/               — Colors, strings, themes
-    └── drawable/             — Card back pattern
-```
-
-## Building
-
-Open in Android Studio and run on a device or emulator (API 24+), or build a release APK:
+## Running it
 
 ```bash
-./gradlew assembleRelease
+godot --path .                              # run the main scene
+godot --headless --path . --quit            # fast parse check
 ```
 
-## Play Store Publishing Checklist
+`export_presets.cfg` is intentionally untracked — it can contain keystore paths
+and signing passwords. Create your own via **Project → Export** in the editor,
+naming the Android preset `Android`.
 
-1. Generate a signed APK / AAB (`Build > Generate Signed Bundle/APK`)
-2. Create a Play Console developer account
-3. Upload the AAB, add store listing (description, screenshots, icon)
-4. Set content rating and pricing
-5. Submit for review
+See [CLAUDE.md](CLAUDE.md) for the full project guide and code conventions.
